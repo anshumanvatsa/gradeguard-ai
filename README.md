@@ -1,8 +1,11 @@
-<div align="center">
+ï»¿<div align="center">
 
 # ?? GradeGuard AI
 
 ### Grade Change Intelligence for Paper Making Processes
+
+
+**ðŸŽ¥ [Watch the 4-Minute Demo Video](https://drive.google.com/file/d/1An8ofBIBfzU0ZcQ6uN5hgMa5TxlvK3/view?usp=sharing)**
 
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![PyTorch](https://img.shields.io/badge/PyTorch-Bi--LSTM-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org)
@@ -12,7 +15,7 @@
 
 <br/>
 
-> **Predicts Basis Weight off-spec deviations 3–5 minutes before quality limits are breached during paper mill grade transitions. Recommends corrective setpoint actions with full explainability, causal discovery, and counterfactual simulation — grounded in 500 historical grade change events.**
+> **Predicts Basis Weight off-spec deviations 3â€“5 minutes before quality limits are breached during paper mill grade transitions. Recommends corrective setpoint actions with full explainability, causal discovery, and counterfactual simulation â€” grounded in 500 historical grade change events.**
 
 <br/>
 
@@ -26,7 +29,7 @@
 
 ## ?? Problem Statement
 
-During **grade change transitions** in paper mills, **Basis Weight** (GSM) frequently deviates more than 2.5% from the target setpoint — producing off-spec paper, breaking the web, and wasting hundreds of metres of material and lakhs of rupees **per transition**.
+During **grade change transitions** in paper mills, **Basis Weight** (GSM) frequently deviates more than 2.5% from the target setpoint â€” producing off-spec paper, breaking the web, and wasting hundreds of metres of material and lakhs of rupees **per transition**.
 
 The existing Honeywell QCS system can ramp setpoints during grade changes but:
 - ? Cannot **predict** deviations before they happen
@@ -34,28 +37,28 @@ The existing Honeywell QCS system can ramp setpoints during grade changes but:
 - ? Cannot **learn** from historical operator decisions
 - ? Cannot **quantify** the business cost of inaction
 
-**GradeGuard AI adds a complete intelligence layer on top of QCS** — real-time prediction, explainability, causal discovery, historical retrieval, and counterfactual simulation — all in one industrial HMI dashboard.
+**GradeGuard AI adds a complete intelligence layer on top of QCS** â€” real-time prediction, explainability, causal discovery, historical retrieval, and counterfactual simulation â€” all in one industrial HMI dashboard.
 
 ---
 
 ## ? Key Features
 
 ### ?? 1. Bi-LSTM + Attention Prediction Engine
-- Predicts Basis Weight off-spec probability **3–5 minutes ahead**
-- Input: 10-timestep sliding window × 8 process variables
+- Predicts Basis Weight off-spec probability **3â€“5 minutes ahead**
+- Input: 10-timestep sliding window Ã— 8 process variables
 - Architecture: 2 LSTM layers (64 units) + Attention mechanism + Sigmoid
 - **F1: 91.75% | ROC-AUC: 97.28%** on held-out test set
 - Streams live at 200Hz via WebSocket
 
 ### ?? 2. XGBoost + SHAP Explainability
-- Explains **WHY** Basis Weight is deviating — not just that it is
+- Explains **WHY** Basis Weight is deviating â€” not just that it is
 - SHAP TreeExplainer ranks top 5 contributing variables per prediction
 - Direction of impact: which variables to increase vs decrease
 - Every suggestion tagged: `SOURCE: XGBoost-SHAP | 500-event historical training`
 
 ### ??? 3. Granger Causality Discovery Engine
 - Discovers **NEW causal relationships** not in existing recipe documentation
-- Granger F-test on all variable pairs at lags 1–5 timesteps
+- Granger F-test on all variable pairs at lags 1â€“5 timesteps
 - Result: **6 NEW undocumented relationships** found from 9 total
 - Visualized as interactive directed node graph with strength values
 
@@ -69,14 +72,14 @@ Simultaneously models **3 futures** from the current machine state:
 
 | Future | Description |
 |---|---|
-| ?? **Do Nothing** | Status quo — worst-case deviation trajectory |
-| ?? **Recommended Action** | Optimal setpoint applied — stabilization time + confidence |
+| ?? **Do Nothing** | Status quo â€” worst-case deviation trajectory |
+| ?? **Recommended Action** | Optimal setpoint applied â€” stabilization time + confidence |
 | ?? **Alternative Action** | Second-best option for operator comparison |
 
 **Business Impact Calculator (per transition):**
-- ?? Paper saved: `savings_min × machine_speed` metres  
-- ?? Cost avoided: `paper_saved × ?62/kg`  
-- ?? CO2 avoided: `savings_min × 273 kg/min`
+- ?? Paper saved: `savings_min Ã— machine_speed` metres  
+- ?? Cost avoided: `paper_saved Ã— ?62/kg`  
+- ?? CO2 avoided: `savings_min Ã— 273 kg/min`
 
 ### ?? 6. Human-in-the-Loop (HITL) Feedback Loop
 - Operator **accepts or rejects** every recommendation
@@ -114,12 +117,12 @@ Simultaneously models **3 futures** from the current machine state:
 
 | Panel | What It Shows |
 |---|---|
-| **Live BW Monitor** | Real-time BW chart · Phase progress (PRE-CHANGE?TRANSITION?STABILIZING?STEADY STATE) · ±5% control band · ±2.5% alarm band |
-| **Risk Gauge** | LSTM probability gauge · Live break risk % |
-| **AI Recommendation** | DTW-cited setpoint correction · SHAP contribution bars · Confidence score · Accept/Reject HITL buttons |
-| **Three-Future Simulation** | Counterfactual trajectories · Minutes saved · Business ROI (paper, ?, CO2) |
-| **Causal Discovery** | Granger node graph · NEW vs KNOWN · Strongest discovery insight |
-| **Digital Twin** | SVG: Stock Chest?Headbox?Wire?Press?Dryers?Calender?Reel · Live health status |
+| **Live BW Monitor** | Real-time BW chart Â· Phase progress (PRE-CHANGE?TRANSITION?STABILIZING?STEADY STATE) Â· Â±5% control band Â· Â±2.5% alarm band |
+| **Risk Gauge** | LSTM probability gauge Â· Live break risk % |
+| **AI Recommendation** | DTW-cited setpoint correction Â· SHAP contribution bars Â· Confidence score Â· Accept/Reject HITL buttons |
+| **Three-Future Simulation** | Counterfactual trajectories Â· Minutes saved Â· Business ROI (paper, ?, CO2) |
+| **Causal Discovery** | Granger node graph Â· NEW vs KNOWN Â· Strongest discovery insight |
+| **Digital Twin** | SVG: Stock Chest?Headbox?Wire?Press?Dryers?Calender?Reel Â· Live health status |
 
 ---
 
@@ -127,11 +130,11 @@ Simultaneously models **3 futures** from the current machine state:
 
 | Layer | Technology |
 |---|---|
-| ML — Prediction | PyTorch Bi-LSTM + Attention |
-| ML — Explanation | XGBoost + SHAP TreeExplainer |
-| ML — Causality | Granger Causality (statsmodels) |
-| ML — Retrieval | DTW (custom DP, no external lib) |
-| ML — Simulation | Counterfactual Physics Engine |
+| ML â€” Prediction | PyTorch Bi-LSTM + Attention |
+| ML â€” Explanation | XGBoost + SHAP TreeExplainer |
+| ML â€” Causality | Granger Causality (statsmodels) |
+| ML â€” Retrieval | DTW (custom DP, no external lib) |
+| ML â€” Simulation | Counterfactual Physics Engine |
 | Backend | FastAPI + WebSocket + SQLite |
 | Frontend | React 19 + TypeScript + Tailwind CSS |
 | LLM | Gemini 2.5 Flash (Google AI) |
@@ -144,33 +147,33 @@ Simultaneously models **3 futures** from the current machine state:
 ```
 GradeGuard/
 +-- backend/
-¦   +-- main.py                  # FastAPI — 7 REST endpoints + WebSocket
-¦   +-- requirements.txt
-¦   +-- data/
-¦   ¦   +-- generate_data.py     # Physics-accurate data generator
-¦   ¦   +-- recipes.py           # Grade recipe process limits
-¦   ¦   +-- events_timeseries.csv
-¦   ¦   +-- events_summary.csv
-¦   +-- ml/
-¦       +-- lstm_predictor.py    # Bi-LSTM + Attention (train + infer)
-¦       +-- xgboost_explainer.py # XGBoost + SHAP
-¦       +-- granger_causality.py # Granger causal discovery
-¦       +-- dtw_retriever.py     # DTW historical RAG
-¦       +-- counterfactual.py    # Three-future simulation
-¦       +-- lstm_model.pth       # Trained LSTM weights
-¦       +-- xgb_model.pkl        # Trained XGBoost model
-¦       +-- scaler.pkl           # MinMaxScaler
+Â¦   +-- main.py                  # FastAPI â€” 7 REST endpoints + WebSocket
+Â¦   +-- requirements.txt
+Â¦   +-- data/
+Â¦   Â¦   +-- generate_data.py     # Physics-accurate data generator
+Â¦   Â¦   +-- recipes.py           # Grade recipe process limits
+Â¦   Â¦   +-- events_timeseries.csv
+Â¦   Â¦   +-- events_summary.csv
+Â¦   +-- ml/
+Â¦       +-- lstm_predictor.py    # Bi-LSTM + Attention (train + infer)
+Â¦       +-- xgboost_explainer.py # XGBoost + SHAP
+Â¦       +-- granger_causality.py # Granger causal discovery
+Â¦       +-- dtw_retriever.py     # DTW historical RAG
+Â¦       +-- counterfactual.py    # Three-future simulation
+Â¦       +-- lstm_model.pth       # Trained LSTM weights
+Â¦       +-- xgb_model.pkl        # Trained XGBoost model
+Â¦       +-- scaler.pkl           # MinMaxScaler
 +-- gradeguard-ai/               # React + Vite frontend
     +-- src/
-    ¦   +-- App.tsx
-    ¦   +-- components/
-    ¦   ¦   +-- LiveMonitorPanel.tsx
-    ¦   ¦   +-- SimulationPanel.tsx
-    ¦   ¦   +-- AiReasoningPanel.tsx
-    ¦   ¦   +-- CausalDiscoveryPanel.tsx
-    ¦   ¦   +-- DigitalTwinModal.tsx
-    ¦   ¦   +-- FullCausalMapModal.tsx
-    ¦   +-- data/presets.ts      # 6 grade combinations
+    Â¦   +-- App.tsx
+    Â¦   +-- components/
+    Â¦   Â¦   +-- LiveMonitorPanel.tsx
+    Â¦   Â¦   +-- SimulationPanel.tsx
+    Â¦   Â¦   +-- AiReasoningPanel.tsx
+    Â¦   Â¦   +-- CausalDiscoveryPanel.tsx
+    Â¦   Â¦   +-- DigitalTwinModal.tsx
+    Â¦   Â¦   +-- FullCausalMapModal.tsx
+    Â¦   +-- data/presets.ts      # 6 grade combinations
     +-- server.ts                # Express ? Gemini proxy
 ```
 
@@ -231,7 +234,7 @@ Dashboard: `http://localhost:5173`
 | Bi-LSTM + Attention | **ROC-AUC** | **97.28%** |
 | Bi-LSTM + Attention | Precision | 89.3% |
 | Bi-LSTM + Attention | Recall | 94.2% |
-| XGBoost Regressor | R² Score | 0.94 |
+| XGBoost Regressor | RÂ² Score | 0.94 |
 | DTW Retriever | Top-1 Accuracy | 87% |
 | Granger Causality | New Relationships | **6 of 9** |
 
@@ -243,18 +246,19 @@ Dashboard: `http://localhost:5173`
 - ? Recommend corrective setpoints before quality limits exceeded
 - ? Reduce stabilization time (quantified in minutes + paper metres + ?)
 - ? Rationale behind predictions via SHAP + DTW citation + Granger
-- ? New correlations — 6 undocumented causal relationships discovered
-- ? Future state — Three-Future Counterfactual Simulation
-- ? Control loops — Stock, Steam, Filler, Machine Speed loops monitored
-- ? Source tagging — Every suggestion tagged DTW/SHAP/Granger/Recipe/Gemini
-- ? Accept/Reject — Operator decisions fully recorded via HITL feedback
+- ? New correlations â€” 6 undocumented causal relationships discovered
+- ? Future state â€” Three-Future Counterfactual Simulation
+- ? Control loops â€” Stock, Steam, Filler, Machine Speed loops monitored
+- ? Source tagging â€” Every suggestion tagged DTW/SHAP/Granger/Recipe/Gemini
+- ? Accept/Reject â€” Operator decisions fully recorded via HITL feedback
 
 ---
 
 <div align="center">
 
-*Bi-LSTM · XGBoost · Granger Causality · DTW · Counterfactual Simulation · FastAPI · React*
+*Bi-LSTM Â· XGBoost Â· Granger Causality Â· DTW Â· Counterfactual Simulation Â· FastAPI Â· React*
 
-**GradeGuard AI — Not just automation that executes. Automation that learns.**
+**GradeGuard AI â€” Not just automation that executes. Automation that learns.**
 
 </div>
+
