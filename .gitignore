@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+env/
+.venv/
+*.pkl
+*.pth
+
+# Keep model files tracked (they are small enough)
+!backend/ml/lstm_model.pth
+!backend/ml/xgb_model.pkl
+!backend/ml/scaler.pkl
+
+# Node
+node_modules/
+.next/
+dist/
+build/
+*.log
+npm-debug.log*
+
+# Env
+.env
+.env.local
+.env.production
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Zip
+*.zip
