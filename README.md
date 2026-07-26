@@ -5,7 +5,7 @@
 ### Grade Change Intelligence for Paper Making Processes
 
 
-**🎥 [Watch the 4-Minute Demo Video](https://drive.google.com/file/d/1An8ofBIBfzU0ZcQ6uN5hgMa5TxlvK3/view?usp=sharing)**
+**🎥 [Watch the 4-Minute Demo Video](https://drive.google.com/file/d/1An8-ofBIBfzU0ZcQ6uN5hgMa5TxtIvK3/view?usp=sharing)**
 
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![PyTorch](https://img.shields.io/badge/PyTorch-Bi--LSTM-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org)
@@ -261,4 +261,5 @@ Dashboard: `http://localhost:5173`
 **GradeGuard AI — Not just automation that executes. Automation that learns.**
 
 </div>
+
 
