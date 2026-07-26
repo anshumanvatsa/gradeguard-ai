@@ -31,11 +31,9 @@ export const Header: React.FC<HeaderProps> = ({
         </button>
 
         <div className="flex items-center gap-3">
-          <img
-            src={logoUrl}
-            alt="GradeGuard AI Logo"
-            className="w-9 h-9 rounded-lg border border-white/20 object-contain bg-[#060d1a] shadow-[0_0_12px_rgba(78,222,163,0.3)]"
-          />
+          <div className="w-9 h-9 rounded-lg border border-[#4edea3]/40 bg-gradient-to-br from-[#0566d9] to-[#4edea3] flex items-center justify-center shadow-[0_0_12px_rgba(78,222,163,0.4)] flex-shrink-0">
+            <span className="font-sans font-black text-white text-xs tracking-tight leading-none">GG</span>
+          </div>
           <div>
             <h1 className="font-sans font-bold text-lg md:text-xl text-[#bfc6d9] tracking-tight leading-none">
               GradeGuard AI

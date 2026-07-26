@@ -1,0 +1,6 @@
+{
+  "name": "GradeGuard AI",
+  "description": "Industrial HMI for Grade Change Intelligence, real-time Basis Weight tracking, risk perception, predictive simulations, and SHAP AI reasoning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
