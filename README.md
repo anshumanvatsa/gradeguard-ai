@@ -2,6 +2,9 @@
 
 # ?? GradeGuard AI
 
+[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-gradeguard--ai.vercel.app-22c55e?style=for-the-badge)](https://gradeguard-ai.vercel.app)
+
+
 ### Grade Change Intelligence for Paper Making Processes
 
 
