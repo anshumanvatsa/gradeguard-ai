@@ -212,6 +212,13 @@ Dashboard: `http://localhost:5173`
 
 ---
 
+## 🚀 Deployment
+
+| Part | Where | How |
+|---|---|---|
+| Frontend (`gradeguard-ai/`) | Vercel | Root directory `gradeguard-ai`. `vercel.json` builds the Vite app, and `api/ai-insights.js` serves the Gemini diagnostic as a serverless function. Set `VITE_ML_API` to the backend URL. `GEMINI_API_KEY` is optional: without it, the built-in rules engine answers. |
+| ML backend (`backend/`) | Hugging Face Spaces (Docker) or Cloud Run | `backend/Dockerfile` uses CPU-only PyTorch and runs on port 7860 (or `$PORT`). REST and the `/ws/live` WebSocket are served from the same URL. |
+
 ## ?? API Reference
 
 | Endpoint | Method | Description |

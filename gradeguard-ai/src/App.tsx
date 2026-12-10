@@ -24,7 +24,8 @@ import { DigitalTwinModal } from './components/DigitalTwinModal';
 import { LogsModal } from './components/LogsModal';
 
 // ── Constants ──────────────────────────────────────────────────────────────
-const ML_API   = 'http://localhost:8000';   // FastAPI ML backend
+const ML_API   = ((import.meta as any).env?.VITE_ML_API || 'http://localhost:8000').replace(/\/$/, '');   // FastAPI ML backend
+const WS_BASE  = ML_API.replace(/^http/, 'ws');
 const SESSION_ID = `session_${Date.now().toString(36)}`;
 
 // ── Helpers ────────────────────────────────────────────────────────────────
@@ -216,7 +217,7 @@ export default function App() {
       })
       .catch(() => {});
 
-    const url = `ws://localhost:8000/ws/live?grade_from=${gradeFrom}&grade_to=${gradeTo}&inject_failure=${injectFailure}`;
+    const url = `${WS_BASE}/ws/live?grade_from=${gradeFrom}&grade_to=${gradeTo}&inject_failure=${injectFailure}`;
     const ws = new WebSocket(url);
     wsRef.current = ws;
 
@@ -284,7 +285,7 @@ export default function App() {
 
     ws.onerror = () => {
       setWsRunning(false);
-      addLog('ERROR', 'WebSocket connection to ML backend failed. Check backend is running on port 8000.');
+      addLog('ERROR', 'WebSocket connection to ML backend failed. Check the ML backend is running (it can take ~30s to wake up).');
     };
     ws.onclose = () => {
       setWsRunning(false);
