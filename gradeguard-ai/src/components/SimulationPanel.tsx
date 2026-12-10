@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { TelemetryState } from '../types';
 
-const ML_API = 'http://localhost:8000';
+const ML_API = ((import.meta as any).env?.VITE_ML_API || 'http://localhost:8000').replace(/\/$/, '');
 
 // Plant economics constants (realistic Indian paper mill values)
 const PAPER_WIDTH_M  = 8;      // standard full-width paper machine
