@@ -18,11 +18,11 @@
 
 <br/>
 
-> **Predicts Basis Weight off-spec deviations 3–5 minutes before quality limits are breached during paper mill grade transitions. Recommends corrective setpoint actions with full explainability, causal discovery, and counterfactual simulation — grounded in 500 historical grade change events.**
+> **Predicts Basis Weight off-spec deviations 3–5 minutes before quality limits are breached during paper mill grade transitions. Recommends corrective setpoint actions with full explainability, causal discovery, and counterfactual simulation — trained on 500 simulated grade change events.**
 
 <br/>
 
-| Model | F1 Score | ROC-AUC | New Correlations Found | Events Trained |
+| Model | Validation F1 | Validation ROC-AUC | New Correlations Found | Simulated Events |
 |:---:|:---:|:---:|:---:|:---:|
 | **Bi-LSTM + Attention** | **91.75%** | **97.28%** | **6 NEW** | **500** |
 
@@ -50,14 +50,14 @@ The existing Honeywell QCS system can ramp setpoints during grade changes but:
 - Predicts Basis Weight off-spec probability **3–5 minutes ahead**
 - Input: 10-timestep sliding window × 8 process variables
 - Architecture: 2 LSTM layers (64 units) + Attention mechanism + Sigmoid
-- **F1: 91.75% | ROC-AUC: 97.28%** on held-out test set
+- **Validation F1: 91.75% | ROC-AUC: 97.28%** on simulated data (the same 20% validation split was used to pick the best epoch, so this is not a separate test score)
 - Streams live at 200Hz via WebSocket
 
 ### ?? 2. XGBoost + SHAP Explainability
 - Explains **WHY** Basis Weight is deviating — not just that it is
 - SHAP TreeExplainer ranks top 5 contributing variables per prediction
 - Direction of impact: which variables to increase vs decrease
-- Every suggestion tagged: `SOURCE: XGBoost-SHAP | 500-event historical training`
+- Every suggestion tagged: `SOURCE: XGBoost-SHAP | 500-event simulated training`
 
 ### ??? 3. Granger Causality Discovery Engine
 - Discovers **NEW causal relationships** not in existing recipe documentation
@@ -98,7 +98,7 @@ Simultaneously models **3 futures** from the current machine state:
 |  REACT FRONTEND  |     |            FASTAPI ML BACKEND            |
 |  Industrial HMI  |?---?|                                          |
 |                  | WS  |  Bi-LSTM Predictor    Granger Engine     |
-|  Live BW Monitor |HTTP |  (F1: 91.75%)         (6 NEW links)      |
+|  Live BW Monitor |HTTP |  (Val F1: 91.75%)     (6 NEW links)      |
 |  3-Future Sim    |     |                                          |
 |  AI Rec Panel    |     |  XGBoost + SHAP       DTW Historical     |
 |  Causal Map      |     |  Explainer            RAG (500 events)   |
@@ -109,7 +109,7 @@ Simultaneously models **3 futures** from the current machine state:
         |                              |
         ?                              ?
 +------------------+     +------------------------------------------+
-|  Gemini 2.5 Flash|     |  SQLite DB: 500 Grade Change Events      |
+|  Gemini 2.5 Flash|     |  SQLite DB: 500 Simulated Grade Changes  |
 |  LLM Root Cause  |     |  recipes.py: Process Limits per Grade    |
 +------------------+     +------------------------------------------+
 ```
@@ -141,7 +141,7 @@ Simultaneously models **3 futures** from the current machine state:
 | Backend | FastAPI + WebSocket + SQLite |
 | Frontend | React 19 + TypeScript + Tailwind CSS |
 | LLM | Gemini 2.5 Flash (Google AI) |
-| Data | 500 physics-accurate grade change events |
+| Data | 500 simulated grade change events (`backend/data/generate_data.py`) |
 
 ---
 
@@ -189,7 +189,7 @@ GradeGuard/
 ```bash
 cd backend
 pip install -r requirements.txt
-python data/generate_data.py      # Generate 500 grade change events
+python data/generate_data.py      # Generate 500 simulated grade change events
 python ml/lstm_predictor.py       # Train Bi-LSTM
 python ml/xgboost_explainer.py    # Train XGBoost + SHAP
 python ml/granger_causality.py    # Run causal analysis
@@ -236,12 +236,12 @@ Dashboard: `http://localhost:5173`
 
 ---
 
-## ?? Model Performance
+## Model Performance (simulated data)
 
 | Model | Metric | Score |
 |---|---|---|
-| Bi-LSTM + Attention | **F1 Score** | **91.75%** |
-| Bi-LSTM + Attention | **ROC-AUC** | **97.28%** |
+| Bi-LSTM + Attention | **Validation F1** | **91.75%** |
+| Bi-LSTM + Attention | **Validation ROC-AUC** | **97.28%** |
 | Bi-LSTM + Attention | Precision | 89.3% |
 | Bi-LSTM + Attention | Recall | 94.2% |
 | XGBoost Regressor | R² Score | 0.94 |
